@@ -1,0 +1,23 @@
+services:
+  db:
+    image: "pgvector/pgvector:pg17"
+    container_name: hoshi-db
+    environment:
+      POSTGRES_DB: hoshi
+      POSTGRES_USER: hoshi
+      POSTGRES_PASSWORD: hoshi_dev
+    ports: 
+      - "5432:5432"
+    volumes:
+      - hoshi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U hoshi -d hoshi"]
+        interval: 5s
+        timeout: 5s
+        retries: 5
+
+volumes:
+  hoshi_pgdata:
+
+
+      

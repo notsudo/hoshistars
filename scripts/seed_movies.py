@@ -8,9 +8,9 @@ token = os.environ["TMDB_API_KEY"]
 with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as conn:
     for page in range(1,251):
         response = requests.get(
-            "https://api.themoviedb.org/3/movie/popular",
+            "https://api.themoviedb.org/3/discover/movie",
             headers={"Authorization": f"Bearer {token}"},
-            params={"page": page},
+            params={"page": page, "sort_by": "vote_count.desc"},
             timeout=10,
         )
         response.raise_for_status()
@@ -24,11 +24,11 @@ with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as con
 
             conn.execute(
                 """
-                INSERT INTO movies (tmdb_id, title, release_year, poster_url)
-                VALUES (%s, %s, %s, %s)
-                ON CONFLICT (tmdb_id) DO UPDATE SET poster_url = EXCLUDED.poster_url
+                INSERT INTO movies (tmdb_id, title, release_year, poster_url, overview)
+                VALUES (%s, %s, %s, %s, %s)
+                ON CONFLICT (tmdb_id) DO UPDATE SET poster_url = EXCLUDED.poster_url, overview = EXCLUDED.overview
                 """,
-                (movie["id"], movie["title"], release_year, poster_url),
+                (movie["id"], movie["title"], release_year, poster_url, movie["overview"]),
             )
         conn.commit()
         print("saved page", page)

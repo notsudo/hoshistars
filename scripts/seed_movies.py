@@ -6,7 +6,7 @@ import psycopg
 token = os.environ["TMDB_API_KEY"]
 
 with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as conn:
-    for page in range(1,6):
+    for page in range(1,251):
         response = requests.get(
             "https://api.themoviedb.org/3/movie/popular",
             headers={"Authorization": f"Bearer {token}"},
@@ -16,7 +16,7 @@ with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as con
         response.raise_for_status()
 
         for movie in response.json()["results"]:
-            release_date = movie["release_date"]
+            release_date = movie.get("release_date")
             release_year = (int(release_date[:4]) if release_date else None)
 
             poster_path = movie["poster_path"]
@@ -30,5 +30,5 @@ with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as con
                 """,
                 (movie["id"], movie["title"], release_year, poster_url),
             )
-
+        conn.commit()
         print("saved page", page)

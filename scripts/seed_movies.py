@@ -28,7 +28,7 @@ with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as con
                     """
                     INSERT INTO movies (tmdb_id, title, release_year, poster_url, overview)
                     VALUES (%s, %s, %s, %s, %s)
-                    ON CONFLICT (tmdb_id) DO UPDATE SET poster_url = EXCLUDED.poster_url, overview = EXCLUDED.overview
+                    ON CONFLICT (tmdb_id) DO UPDATE SET poster_url = EXCLUDED.poster_url, overview = EXCLUDED.overview, title = EXCLUDED.title
                     """,
                     (movie["id"], movie["title"], release_year, poster_url, movie["overview"]),
                 )

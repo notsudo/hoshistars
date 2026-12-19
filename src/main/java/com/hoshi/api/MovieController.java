@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 public class MovieController {
@@ -25,6 +27,9 @@ public class MovieController {
 
     @GetMapping("/api/movies")
     public List<Movie> listMovies(@RequestParam(defaultValue = "0")int page) {
+        if (page < 0) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "page must be 0 or more");
+        }
         return movieRepository.findAll(PageRequest.of(page,20)).stream()
                 .map(this::toDto)
                 .toList();

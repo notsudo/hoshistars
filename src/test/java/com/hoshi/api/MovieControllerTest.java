@@ -55,4 +55,10 @@ class MovieControllerTest {
                 .andExpect(status().isNotFound());
     }
 
+    @Test
+    void listMoviesRejectsNegativePage() throws Exception {
+        mockMvc.perform(get("/api/movies").param("page", "-1"))
+                .andExpect(status().isBadRequest());
+    }
+
 }

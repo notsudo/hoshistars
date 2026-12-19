@@ -6,6 +6,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 public class MovieController {
@@ -22,8 +24,8 @@ public class MovieController {
     }
 
     @GetMapping("/api/movies")
-    public List<Movie> listMovies() {
-        return movieRepository.findAll().stream()
+    public List<Movie> listMovies(@RequestParam(defaultValue = "0")int page) {
+        return movieRepository.findAll(PageRequest.of(page,20)).stream()
                 .map(this::toDto)
                 .toList();
     }

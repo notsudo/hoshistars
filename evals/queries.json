@@ -23,5 +23,11 @@
   {"query": "poor family slowly cons their way into a rich household", "expected": ["Parasite"]},
   {"query": "dinosaur theme park goes horribly wrong", "expected": ["Jurassic Park"]},
   {"query": "two strangers spend one night walking around vienna talking", "expected": ["Before Sunrise"]},
-  {"query": "feel-good bear movie for the whole family", "expected": ["Paddington 2"]}
+  {"query": "feel-good bear movie for the whole family", "expected": ["Paddington 2"]},
+  {"query": "a dog and a robot become best friends in new york", "expected": ["Robot Dreams"]},
+  {"query": "a severed hand crawls across paris looking for its body", "expected": ["I Lost My Body"]},
+  {"query": "family hides gandma's cancer diagnosis from her", "expected": ["The Farewell"]},
+  {"query": "three homeless people find an abandoned baby on christmas eve", "expected": ["Tokyo Godfathers"]},
+  {"query": "bus driver who writes poems in a small town", "expected":["Paterson"]},
+  {"query": "childhood friends reconnect decades later in new york", "expected":["Past Lives"]}
 ]

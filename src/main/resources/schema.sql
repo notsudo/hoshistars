@@ -11,3 +11,5 @@ CREATE TABLE IF NOT EXISTS movies (
     embedding vector(384),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE movies ADD COLUMN IF NOT EXISTS vote_count INTEGER;

@@ -26,11 +26,11 @@ with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as con
 
                 conn.execute(
                     """
-                    INSERT INTO movies (tmdb_id, title, release_year, poster_url, overview)
-                    VALUES (%s, %s, %s, %s, %s)
-                    ON CONFLICT (tmdb_id) DO UPDATE SET poster_url = EXCLUDED.poster_url, overview = EXCLUDED.overview, title = EXCLUDED.title, release_year = EXCLUDED.release_year
+                    INSERT INTO movies (tmdb_id, title, release_year, poster_url, overview, vote_count)
+                    VALUES (%s, %s, %s, %s, %s, %s)
+                    ON CONFLICT (tmdb_id) DO UPDATE SET poster_url = EXCLUDED.poster_url, overview = EXCLUDED.overview, title = EXCLUDED.title, release_year = EXCLUDED.release_year, vote_count = EXCLUDED.vote_count
                     """,
-                    (movie["id"], movie["title"], release_year, poster_url, movie["overview"]),
+                    (movie["id"], movie["title"], release_year, poster_url, movie["overview"], movie["vote_count"])
                 )
             conn.commit()
             print("saved", path, "page", page)

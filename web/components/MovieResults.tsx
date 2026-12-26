@@ -1,8 +1,10 @@
 
 import { searchMovies } from "@/lib/movies";
 import MovieCard from "./MovieCard";
-export default async function MovieResults() {
-  const movies = await searchMovies("cozy");
+
+export default async function MovieResults({ searchParams }: { searchParams: Promise<{q?: string}>}) {
+  const {q} = await searchParams;
+  const movies = await searchMovies(q || "cozy");
   return (
     <div>
       {movies.map((movie) => (

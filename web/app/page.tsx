@@ -1,13 +1,13 @@
-import MovieCard from "@/components/MovieCard";
-import { searchMovies } from "@/lib/movies";
-export default async function Home() {
-    const movies = await searchMovies("cozy")
+import { Suspense } from "react";
+import MovieResults from "@/components/MovieResults";
+export default function Home() {
+
   return (
     <div>
       <h1>Hoshi</h1>
-      {movies.map((movie) => (
-        <MovieCard key={movie.id} title={movie.title} year={movie.year}/>
-      ))}
+      <Suspense fallback={<p>Searching...</p>}>
+      <MovieResults/>
+      </Suspense>
     </div>
   );
 }

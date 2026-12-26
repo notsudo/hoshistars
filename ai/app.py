@@ -15,9 +15,9 @@ def search(q: str = Query(min_length=1, max_length=200)):
     with psycopg.connect("postgresql://hoshi:hoshi_dev@localhost:5432/hoshi") as conn:
         rows = conn.execute(
             """
-            SELECT id, title, release_year, distance
+            SELECT id, title, release_year, distance, poster_url
             FROM (
-                SELECT id, title, release_year, vote_count,
+                SELECT id, title, release_year, vote_count, poster_url,
                        embedding <=> %s::vector AS distance
                 FROM movies
                 WHERE embedding IS NOT NULL
@@ -31,6 +31,6 @@ def search(q: str = Query(min_length=1, max_length=200)):
         ).fetchall()
 
     return [
-        {"id": id, "title": title, "year": year, "distance": distance}
-        for (id,title, year, distance) in rows
+        {"id": id, "title": title, "year": year, "distance": distance, "poster_url": poster_url}
+        for (id,title, year, distance, poster_url) in rows
     ]
